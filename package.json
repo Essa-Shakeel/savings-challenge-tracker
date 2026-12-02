@@ -1,0 +1,14 @@
+{
+  "name": "savings-challenge-tracker",
+  "version": "1.0.0",
+  "description": "Generate a savings challenge (52-week, reverse, or random to a target) and tick it off.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/savings-challenge-tracker/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

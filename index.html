@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" style="--accent:#15803d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Challenge Tracker · Free Open-Source Calculator</title>
+<meta name="description" content="Generate a savings challenge (52-week, reverse, or random to a target) and tick it off.">
+<meta property="og:title" content="Savings Challenge Tracker">
+<meta property="og:description" content="Generate a savings challenge (52-week, reverse, or random to a target) and tick it off.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/savings-challenge-tracker/">
+<meta property="og:image" content="https://essa-shakeel.github.io/savings-challenge-tracker/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/savings-challenge-tracker/assets/og.png">
+<meta name="theme-color" content="#15803d">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315803d'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#12 · Budgeting & Cash Flow</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/savings-challenge-tracker">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Savings Challenge Tracker</h1>
+    <p class="lead">Generate a savings challenge (52-week, reverse, or random to a target) and tick it off.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <div id="mode" class="seg-wrap"></div>
+      <div class="row">
+        <label class="field"><span>Base amount ($)</span><input type="number" name="base" value="1" min="0" step="any"><small>52-week ladders only. Week 1 saves this amount.</small></label>
+        <label class="field"><span>Target ($)</span><input type="number" name="target" value="1200" min="0" step="any"><small>Random mode only. The weekly amounts add up to this.</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Weeks</span><input type="number" name="weeks" value="26" min="1" max="260" step="1"><small>Random mode only.</small></label>
+        <label class="field"><span>Seed</span><input type="number" name="seed" value="2026" min="0" step="1"><small>The same seed gives the same random amounts.</small></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <div id="bar"></div>
+      <p class="note" id="verdict"></p>
+      <div id="grid" aria-label="Weeks: tick a week once you have moved the money"></div>
+      <p><button type="button" class="ghost small" id="reset">Clear all ticks</button></p>
+      <h3>Amount per week</h3>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Bar chart of the amount to save in each week of the challenge"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>The 52-week ladder saves week <code>n</code> dollars in week <code>n</code>, so the year adds up to <code>base x 52 x 53 / 2</code>. With a $1 base that is $1,378. The reverse ladder starts with week 1 at <code>52 x base</code> and ends at the base.</p>
+    <p>Random mode splits the target into steps of $5. Each week gets a random share of the steps from a seeded generator, so the same seed always gives the same plan. Each week gets at least one step when the target allows. Any cents left over go on the last week, so the weeks always add up to the target exactly.</p>
+    <p>Tick a week when the money is set aside. Progress is the sum of the ticked weeks divided by the total. Ticks and inputs are saved in this browser only, and nothing is linked to a bank account.</p>
+    <p>Limits: the ladders do not allow for missed weeks or changing amounts, and random mode is a fixed plan, not a suggestion about what you can afford.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/savings-challenge-tracker">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>
